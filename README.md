@@ -1,126 +1,88 @@
+#  Product Price Tracker (Selenium + Python)
 
-A simple yet powerful web scraping project that extracts quotes, authors, and tags from [Quotes to Scrape](https://quotes.toscrape.com) using Selenium WebDriver  with automatic ChromeDriver management via `webdriver-manager`.
-
-
-
- Project Overview
-
-This project automates the process of browsing through all pages of the "Quotes to Scrape" website and collects:
-
-- 📝 Quote text 
-- 👤 Author name 
-- 🏷️ Associated Tags
-The collected data is saved in a structured **CSV file** for analysis or reuse.
+A Python automation project that tracks product prices on e-commerce sites (like Amazon or Flipkart) using **Selenium WebDriver** and saves the data to a CSV file.  
+No manual ChromeDriver setup required — handled by `webdriver-manager`.
 
 
+##  Features
+- Tracks product name and current price  
+- Automatically saves price logs with timestamps  
+- Alerts when price drops below a target value  
+- Uses Selenium for live data extraction  
+- Exports to CSV for later analysis
 
- Folder Structure
 
-quotes_scraper/
-│
-├── main.py # Main Selenium scraping script
-├── requirements.txt # Required dependencies
+
+## 🗂 Folder Structure
+product_price_tracker/
+├── main.py
+├── requirements.txt
 ├── data/
-│ └── quotes.csv # Output CSV (auto-generated)
-└── README.md # Project documentation
+│ └── price_log.csv
+└── README.md
 
 yaml
 Copy code
 
 
 
-⚙️ Tech Stack
+##  Setup & Run
 
-| Component | Description |
-|------------|-------------|
-| **Language** | Python 3.8+ |
-| **Automation Library** | Selenium |
-| **Driver Management** | webdriver-manager |
-| **Data Handling** | pandas |
-
-
-
-🧩 Features
-
-✅ Scrapes all pages automatically  
-✅ Extracts quote text, author, and tags  
-✅ Handles “Next Page” navigation dynamically  
-✅ Exports clean data to CSV  
-✅ Works without manually downloading ChromeDriver  
-
-
-
- 🧠 How It Works
-
-1. Launches a Chrome browser using Selenium WebDriver.  
-2. Navigates to [quotes.toscrape.com](https://quotes.toscrape.com).  
-3. Extracts quotes, authors, and tags from each page.  
-4. Clicks the **Next** button until no more pages remain.  
-5. Saves all data into `data/quotes.csv`.
-
-
-💻 Installation & Usage
-
-### 1️⃣ Clone or Download the Repository
+### 1️⃣ Install dependencies
 bash
-git clone https://github.com/yourusername/quotes_scraper.git
-cd quotes_scraper
-2️⃣ Install Dependencies
-Make sure you have Python 3 installed, then run:
-
-bash
-Copy code
 pip install -r requirements.txt
-3️⃣ Run the Scraper
+2️⃣ Update your product link
+Open main.py and replace:
+
+python
+Copy code
+PRODUCT_URL = "https://www.amazon.in/dp/B0BDK62PDX"
+with your chosen product URL.
+
+3️⃣ Run the script
 bash
 Copy code
 python main.py
-The browser will open, extract data page by page, and close automatically when finished.
+The script opens the browser, fetches the price, and stores it in data/price_log.csv.
 
-📊 Output Example
-Example data saved to data/quotes.csv:
+📊 Output Example (price_log.csv)
+Timestamp	Product	Price
+2025-11-05 10:35:22	Apple iPhone 14 (128GB)	56999
+2025-11-05 10:40:33	Apple iPhone 14 (128GB)	54999
 
-Quote	Author	Tags
-“The world as we have created it is a process of our thinking.”	Albert Einstein	change, deep-thoughts, thinking, world
-“It is our choices, Harry, that show what we truly are.”	J.K. Rowling	abilities, choices
+🔔 Next Steps (Enhancements)
+ Send email/SMS alert when price drops below target
 
-🧰 Requirements
-Python 3.8 or above
+ Schedule script to run daily via cron/Task Scheduler
 
-Google Chrome browser installed
+ Add multi-product tracking
 
-Internet connection (for webdriver-manager to fetch ChromeDriver)
+ Build a simple dashboard using Streamlit
 
-🧼 Cleanup
-If you ever want to clear old data:
+🧠 Skills Learned
+Web automation & scraping with Selenium
 
-bash
-Copy code
-rm data/quotes.csv
-🧪 Future Enhancements
- Add author filtering (scrape only specific authors)
+Dynamic content handling
 
- Include logging & progress bar (e.g., tqdm)
+CSV data management with pandas
 
- Export to JSON or Excel
-
- Add command-line arguments for flexibility
-
-👨‍💻 Author
-karthikeya
-Python Automation & Web Scraping Enthusiast
-📧 piinasodu@gmail.com
-🌐 https://github.com/piinasodu/
+Automation logic (alerts & monitoring)
 
 🪪 License
-This project is licensed under the MIT License — feel free to use and modify for your learning or portfolio projects.
-
-⭐ If you found this project helpful, consider giving it a star on GitHub!
+Licensed under the MIT License.
 
 yaml
 Copy code
 
 
 
-Would you like me to make a GitHub-ready version (with emojis, badges, and code syntax highlighting for better visuals)?  
-It’ll look amazing on your profile or resume project section.
+## 🧠 Learning Outcomes
+By completing this project, you’ll understand:
+- How to extract dynamic data from websites
+- How to store historical data for analysis
+- How to automate monitoring tasks (a key skill for AI agent pipelines)
+
+
+
+Would you like me to make this project **auto-run daily** (using Python scheduling or Task Scheduler) and **send an alert via email or Telegram bot** when the price drops below your target?  
+That would be a perfect bridge to your **next step: AI-powered automation agents.**
